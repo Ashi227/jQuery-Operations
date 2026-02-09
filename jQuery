@@ -1,0 +1,260 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <title>Document</title>
+        <style>
+            body {
+                background: #dce3eb;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                margin: 0;
+                padding: 0;
+                color: #222;
+            }
+
+            h1 {
+                text-align: center;
+                margin-top: 60px;
+                color: #1976d2;
+                letter-spacing: 1px;
+                font-weight: 700;
+            }
+
+            h2 {
+                text-align: center;
+                margin-top: 20px;
+                color: #1565c0;
+            }
+
+            .wrapper {
+                display: flex;
+                justify-content: space-between;
+                margin: 20px;
+                gap: 20px;
+            }
+
+            .container,
+            .container1 {
+                width: 500px;
+                padding: 25px 40px;
+                background-color: #e3f2fd;
+                border: 1px solid #bcdffb;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .input-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+
+            .input-row h2 {
+                width: 200px;
+                font-size: 16px;
+                margin: 0;
+            }
+
+            .input-row input {
+                width: 50%;
+                padding: 10px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                transition: all 0.3s ease;
+            }
+
+            .input-row input:focus {
+                border-color: #3498db;
+                outline: none;
+                box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+            }
+
+            .submit-row {
+                display: flex;
+                justify-content: center;
+                margin-top: 25px;
+            }
+
+            .submit-btn {
+                padding: 12px 30px;
+                background-color: #3498db;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+            }
+
+            .submit-btn:hover {
+                background-color: #2980b9;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            @media (max-width: 1100px) {
+                .wrapper {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                .container,
+                .container1 {
+                    width: 90%;
+                }
+            }
+
+            #output {
+                padding: 10px;
+                border: 1px solid #ccc;
+                margin-top: 10px;
+                color: #1976d2;
+                letter-spacing: 1px;
+                font-weight: 700;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Student Information</h1>
+
+        <div class="wrapper">
+            <div class="container">
+                <h2>Student Information</h2>
+                <div class="input-row">
+                    <h2>Enter ID:</h2>
+                    <input id="idnum" type="text" placeholder="ID Number">
+                </div>
+                <div class="input-row">
+                    <h2>Enter Name:</h2>
+                    <input id="fname" placeholder="First Name">
+                    <input id="lname" placeholder="Last Name">
+                    <input id="mname" placeholder="Middle Name">
+                </div>
+                <div class="input-row">
+                    <h2>Enter Course & Section</h2>
+                    <input id="course" placeholder="Course & Section">
+                </div>
+                <br>
+                <h2>Midterm(50%)</h2>
+                <div class="input-row">
+                    <h2> Activities:</h2>
+                    <input id="m_act_raw" type="text" placeholder="Raw Score"> <input id="m_act_total" type="text"
+                        placeholder="Total Score">
+                </div>
+                <div class="input-row">
+                    <h2>Quizzes:</h2>
+                    <input id="m_quiz_raw" type="text" placeholder="Raw Score"> <input id="m_quiz_total" type="text"
+                        placeholder="Total Score">
+                </div>
+                <div class="input-row">
+                    <h2>Prelim:</h2>
+                    <input id="m_pre_raw" type="text" placeholder="Raw Score"> <input id="m_pre_total" type="text"
+                        placeholder="Total Score">
+                </div>
+                <div class="input-row">
+                    <h2>Midterm:</h2>
+                    <input id="m_mid_raw" type="text" placeholder="Raw Score"> <input id="m_mid_total" type="text"
+                        placeholder="Total Score">
+                </div>
+                <br>
+                <h2>Final(50%)</h2>
+                <div class="input-row">
+                    <h2>Quizzes:</h2>
+                    <input id="f_quiz_raw" type="text" placeholder="Raw Score"> <input id="f_quiz_total" type="text"
+                        placeholder="Total Score">
+                </div>
+                <div class="input-row">
+                    <h2>Prelim:</h2>
+                    <input id="f_pre_raw" type="text" placeholder="Raw Score"> <input id="f_pre_total" type="text"
+                        placeholder="Total Score">
+                </div>
+                <div class="input-row">
+                    <h2>Midterm:</h2>
+                    <input id="f_mid_raw" type="text" placeholder="Raw Score"> <input id="f_mid_total" type="text"
+                        placeholder="Total Score">
+                </div>
+            </div>
+
+            <div class="container1">
+                <h2>Output</h2>
+                <pre id="output"></pre>
+            </div>
+        </div>
+
+        <div class="submit-row">
+            <button type="button" class="submit-btn" id="submit-btn">SUBMIT</button>
+            <button type="button" class="submit-btn" id="clear-btn" style="background-color:#e53935;">CLEAR</button>
+        </div>
+
+
+
+        <script>
+            $(document).ready(function () {
+
+                $("#submit-btn").click(function () {
+
+                    let outputText =
+                        "Enter ID:\n" +
+                        $("#idnum").val() + "\n\n" +
+
+                        "Enter Name:\n" +
+                        $("#fname").val() + " " +
+                        $("#lname").val() + " " +
+                        $("#mname").val() + "\n\n" +
+
+                        "Enter Course & Section:\n" +
+                        $("#course").val() + "\n\n" +
+
+                        "Midterm (50%)\n" +
+                        "Activities:\nRaw Score: " + $("#m_act_raw").val() +
+                        " | Total Score: " + $("#m_act_total").val() + "\n" +
+
+                        "Quizzes:\nRaw Score: " + $("#m_quiz_raw").val() +
+                        " | Total Score: " + $("#m_quiz_total").val() + "\n" +
+
+                        "Prelim:\nRaw Score: " + $("#m_pre_raw").val() +
+                        " | Total Score: " + $("#m_pre_total").val() + "\n" +
+
+                        "Midterm:\nRaw Score: " + $("#m_mid_raw").val() +
+                        " | Total Score: " + $("#m_mid_total").val() + "\n\n" +
+
+                        "Final (50%)\n" +
+                        "Quizzes:\nRaw Score: " + $("#f_quiz_raw").val() +
+                        " | Total Score: " + $("#f_quiz_total").val() + "\n" +
+
+                        "Prelim:\nRaw Score: " + $("#f_pre_raw").val() +
+                        " | Total Score: " + $("#f_pre_total").val() + "\n" +
+
+                        "Midterm:\nRaw Score: " + $("#f_mid_raw").val() +
+                        " | Total Score: " + $("#f_mid_total").val();
+
+                    $("#output").text(outputText);
+                });
+
+
+                $("#clear-btn").click(function () {
+                    $("input").val("");
+                    $("#output").text("");
+                });
+
+                $("input").on("input", function () {
+                    $(this).css("border", $(this).val() ? "2px solid #3498db" : "1px solid #ccc");
+                });
+
+            });
+        </script>
+
+
+    </body>
+
+    </html>
